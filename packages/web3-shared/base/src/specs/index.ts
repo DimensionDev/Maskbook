@@ -167,12 +167,6 @@ export enum SearchResultType {
     DAO = 'DAO',
 }
 
-export enum MessageStateType {
-    NOT_DEPEND = 1,
-    APPROVED = 2,
-    DENIED = 3,
-}
-
 export enum TransactionStatusType {
     NOT_DEPEND = 1,
     SUCCEED = 2,
@@ -273,22 +267,6 @@ export type TransferableNetwork<ChainId, SchemaType, NetworkType> = Omit<
     ChainDescriptor<ChainId, SchemaType, NetworkType>,
     'ID'
 >
-
-export interface MessageDescriptor<Request, Response> {
-    ID: string
-    state: MessageStateType
-    /** The origin of this request (if this request is from third party URL) */
-    origin: string | undefined
-    request: Request
-    response?: Response
-}
-
-export type ReasonableMessage<Request, Response> = MessageDescriptor<Request, Response> & {
-    createdAt: Date
-    updatedAt: Date
-}
-
-export type TransferableMessage<Request, Response> = Omit<MessageDescriptor<Request, Response>, 'ID'>
 
 export interface NetworkDescriptor<ChainId, NetworkType> {
     /** An unique ID for each network */
@@ -941,33 +919,6 @@ export interface TokenState<ChainId, SchemaType> {
     ): Promise<void>
 }
 
-export interface MessageState<Request, Response> {
-    /** All unresolved requests. */
-    messages: Subscription<Array<ReasonableMessage<Request, Response>>>
-    /** Updates a request. */
-    updateMessage(id: string, updates: Partial<TransferableMessage<Request, Response>>): Promise<void>
-    /** Create a request and waits for approval from the user. */
-    createRequestAndWaitForApproval(
-        message: TransferableMessage<Request, Response>,
-    ): Promise<ReasonableMessage<Request, Response>>
-    /** Approve a request and send it to the network (usually transactions). */
-    approveAndSendRequest(id: string, updates?: Request): Promise<Response | void>
-    /** Approve and resolve a request with the given result. */
-    approveRequestWithResult(id: string, result: Response): Promise<void>
-    /** Reject a request. */
-    rejectRequest(id: string): Promise<void>
-    /** Reject requests. */
-    rejectRequests(options: DenyRequestOptions): Promise<void>
-}
-
-/** If you set both value */
-export interface DenyRequestOptions {
-    /** Set to true if you want to keep all requests that not related to a specific chain. e.g. `wallet_requestPermissions` or `personal_sign` */
-    keepChainUnrelated: boolean
-    /** Set to true if you want to keep all requests that not related to the current nonce (basically means all transactions) */
-    keepNonceUnrelated: boolean
-}
-
 export interface TransactionState<ChainId, Transaction> {
     /** The tracked transactions of currently chosen sub-network */
     transactions?: Subscription<Array<RecentTransaction<ChainId, Transaction>>>
@@ -1071,23 +1022,13 @@ export interface BlockNumberNotifierState<ChainId> {
     emitter: Emitter<BlockNumberEvent<ChainId>>
 }
 
-export interface Web3State<
-    ChainId,
-    SchemaType,
-    ProviderType,
-    NetworkType,
-    MessageRequest,
-    MessageResponse,
-    Transaction,
-    TransactionParameter,
-> {
+export interface Web3State<ChainId, SchemaType, ProviderType, NetworkType, Transaction, TransactionParameter> {
     AddressBook?: AddressBookState
     Network?: NetworkState<ChainId, SchemaType, NetworkType>
     BalanceNotifier?: BalanceNotifierState<ChainId>
     BlockNumberNotifier?: BlockNumberNotifierState<ChainId>
     IdentityService?: IdentityServiceState<ChainId>
     NameService?: NameServiceState
-    Message?: MessageState<MessageRequest, MessageResponse>
     Settings?: SettingsState
     Token?: TokenState<ChainId, SchemaType>
     Transaction?: TransactionState<ChainId, Transaction>

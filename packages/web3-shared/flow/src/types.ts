@@ -54,8 +54,6 @@ export type Signature = string
 export type GasOption = never
 export type Block = BlockObject
 export type BlockHeader = BlockHeaderObject
-export type MessageRequest = never
-export type MessageResponse = never
 export type Transaction = MutateOptions
 export type TransactionQuery = QueryOptions
 export type TransactionReceipt = never
@@ -68,8 +66,6 @@ export type Web3State = Web3StateShared<
     SchemaType,
     ProviderType,
     NetworkType,
-    MessageRequest,
-    MessageResponse,
     Transaction,
     TransactionParameter
 >
@@ -82,8 +78,6 @@ export interface Web3Definition {
     NetworkType: NetworkType
     Signature: Signature
     GasOption: GasOption
-    MessageRequest: MessageRequest
-    MessageResponse: MessageResponse
     Transaction: Transaction
     TransactionReceipt: TransactionReceipt
     TransactionDetailed: TransactionDetailed

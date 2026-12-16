@@ -1,9 +1,4 @@
-import type {
-    JsonRpcRequest,
-    JsonRpcResponse,
-    Web3State as Web3StateShared,
-    GasOptionType,
-} from '@masknet/web3-shared-base'
+import type { JsonRpcRequest, Web3State as Web3StateShared, GasOptionType } from '@masknet/web3-shared-base'
 import type {
     Block as ViemBlock,
     Transaction as ViemTransaction,
@@ -319,7 +314,6 @@ export enum NetworkType {
 export enum ProviderType {
     None = 'None',
     Browser = 'Browser',
-    Firefly = 'Firefly',
     MetaMask = 'MetaMask',
     WalletConnect = 'WalletConnect',
     Coin98 = 'Coin98',
@@ -381,13 +375,6 @@ export interface RequestOptions {
     gas?: string
 }
 
-export interface MessageRequest {
-    arguments: RequestArguments
-    options: RequestOptions
-}
-
-export type MessageResponse = JsonRpcResponse
-
 export interface Transaction {
     from?: string
     to?: string
@@ -428,8 +415,6 @@ export type Web3State = Web3StateShared<
     SchemaType,
     ProviderType,
     NetworkType,
-    MessageRequest,
-    MessageResponse,
     Transaction,
     TransactionParameter
 >
@@ -442,8 +427,6 @@ export interface Web3Definition {
     NetworkType: NetworkType
     Signature: Signature
     GasOption: GasOption
-    MessageRequest: MessageRequest
-    MessageResponse: MessageResponse
     Transaction: Transaction
     TransactionReceipt: TransactionReceipt
     TransactionDetailed: TransactionDetailed

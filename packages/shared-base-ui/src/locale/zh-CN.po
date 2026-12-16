@@ -23,8 +23,8 @@ msgid "(beta)"
 msgstr "（测试版）"
 
 #: packages/mask/popups/pages/Wallet/Interaction/WatchTokenRequest.tsx
-msgid "(the name is set by the web site)"
-msgstr "(名称由网站设置)"
+#~ msgid "(the name is set by the web site)"
+#~ msgstr "(名称由网站设置)"
 
 #. placeholder {0}: value.length
 #: packages/plugins/ScamWarning/src/SiteAdaptor/components/PreviewCard.tsx
@@ -492,8 +492,8 @@ msgstr ""
 
 #. placeholder {0}: formatEthereumAddress(transaction.formattedTransaction.popup.spender, 4)
 #: packages/mask/popups/pages/Wallet/Interaction/TransactionRequest.tsx
-msgid "<0>Granted to </0><1>{0}</1>"
-msgstr ""
+#~ msgid "<0>Granted to </0><1>{0}</1>"
+#~ msgstr ""
 
 #. placeholder {0}: tweet.amount_usd
 #: packages/plugins/VCent/src/SiteAdaptor/TweetDialog.tsx
@@ -543,8 +543,8 @@ msgstr ""
 #~ msgstr ""
 
 #: packages/mask/popups/components/TransactionPreview/index.tsx
-msgid "<0>To</0>: <1>{to}</1>"
-msgstr ""
+#~ msgid "<0>To</0>: <1>{to}</1>"
+#~ msgstr ""
 
 #. placeholder {0}: totalBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2, })
 #: packages/plugins/Handle/src/SiteAdaptor/SearchResultInspector.tsx
@@ -706,8 +706,8 @@ msgstr "添加网络"
 #~ msgstr "添加 NFT"
 
 #: packages/mask/popups/pages/Wallet/Interaction/WatchTokenRequest.tsx
-msgid "Add Suggested Token"
-msgstr ""
+#~ msgid "Add Suggested Token"
+#~ msgstr ""
 
 #: packages/mask/dashboard/modals/RestoreBackupModal/RestoreBackupDialog.tsx
 msgid "Add the file to Chrome's database"
@@ -794,8 +794,8 @@ msgid "All Mask Network users"
 msgstr ""
 
 #: packages/mask/popups/pages/Wallet/Interaction/SwitchChainRequest.tsx
-msgid "Allow this site to switch the network?"
-msgstr ""
+#~ msgid "Allow this site to switch the network?"
+#~ msgstr ""
 
 #: packages/mask/dashboard/pages/SetupPersona/Welcome/index.tsx
 msgid "Allow us to collect your usage information to help us improve Mask."
@@ -857,7 +857,6 @@ msgid "Approval"
 msgstr "授权"
 
 #: packages/mask/content-script/components/InjectedComponents/DisabledPluginSuggestion.tsx
-#: packages/mask/dashboard/pages/CreateMaskWallet/FireflyWallet/index.tsx
 #: packages/mask/popups/modals/UpdatePermissionModal/index.tsx
 #: packages/mask/popups/pages/RequestPermission/RequestPermission.tsx
 #: packages/shared/src/UI/components/GrantPermission/index.tsx
@@ -865,8 +864,8 @@ msgid "Approve"
 msgstr "授权"
 
 #: packages/mask/popups/pages/Wallet/Interaction/TransactionRequest.tsx
-msgid "Approve amount"
-msgstr "已批准的金额"
+#~ msgid "Approve amount"
+#~ msgstr "已批准的金额"
 
 #. placeholder {0}: amount ? <Typography component="span" className={classes.primaryText}> {formatSpendingCap(amount)} </Typography> : null
 #: packages/plugins/Approval/src/SiteAdaptor/ApprovalTokenContent.tsx
@@ -896,8 +895,8 @@ msgstr "年利率"
 #~ msgstr ""
 
 #: packages/mask/popups/pages/Wallet/Interaction/interaction.tsx
-msgid "Are you sure?"
-msgstr ""
+#~ msgid "Are you sure?"
+#~ msgstr ""
 
 #: packages/mask/popups/pages/Wallet/components/DisconnectModal/index.tsx
 #~ msgid "Are your sure you want to disconnect? You may lose part of functionalities of this website."
@@ -1094,8 +1093,8 @@ msgid "Basic setting"
 msgstr "基础设置"
 
 #: packages/mask/popups/pages/Wallet/Interaction/WatchTokenRequest.tsx
-msgid "Be aware, check the token before adding it."
-msgstr ""
+#~ msgid "Be aware, check the token before adding it."
+#~ msgstr ""
 
 #: packages/plugins/ScamSniffer/src/SiteAdaptor/ScamAlert.tsx
 #~ msgid "Be careful what you visit and sign!"
@@ -1193,8 +1192,8 @@ msgid "By continuing to the app, you agree to these <0>Service Agreement</0> and
 msgstr ""
 
 #: packages/mask/popups/components/UnlockERC20Token/index.tsx
-msgid "By granting permission, you are allowing the following <0/> contract to access your funds"
-msgstr ""
+#~ msgid "By granting permission, you are allowing the following <0/> contract to access your funds"
+#~ msgstr ""
 
 #: packages/mask/popups/components/UnlockERC721Token/index.tsx
 #~ msgid "By granting permission, you are allowing the following <0/> contract to access your NFTs."
@@ -1225,7 +1224,6 @@ msgstr ""
 #: packages/mask/content-script/components/InjectedComponents/SelectPeopleDialog.tsx
 #: packages/mask/dashboard/modals/BackupPreviewModal/BackupPreviewDialog.tsx
 #: packages/mask/dashboard/modals/ConfirmModal/index.tsx
-#: packages/mask/dashboard/pages/CreateMaskWallet/FireflyWallet/index.tsx
 #: packages/mask/dashboard/pages/SetupPersona/Permissions/index.tsx
 #: packages/mask/dashboard/pages/SetupPersona/Welcome/index.tsx
 #: packages/mask/popups/modals/AddContactModal/index.tsx
@@ -1239,7 +1237,6 @@ msgstr ""
 #: packages/mask/popups/pages/RequestPermission/RequestPermission.tsx
 #: packages/mask/popups/pages/Wallet/components/ActivityList/ActivityItem.tsx
 #: packages/mask/popups/pages/Wallet/EditNetwork/index.tsx
-#: packages/mask/popups/pages/Wallet/Interaction/interaction.tsx
 #: packages/mask/popups/pages/Wallet/TransactionDetail/index.tsx
 #: packages/mask/popups/pages/Wallet/Transfer/FungibleTokenSection.tsx
 #: packages/plugins/FileService/src/SiteAdaptor/components/FileBrowser.tsx
@@ -1258,8 +1255,8 @@ msgid "Cancel Transaction"
 msgstr ""
 
 #: packages/mask/popups/pages/Wallet/Interaction/SwitchChainRequest.tsx
-msgid "Cannot switch to a unknown network."
-msgstr ""
+#~ msgid "Cannot switch to a unknown network."
+#~ msgstr ""
 
 #: packages/plugins/Snapshot/src/SiteAdaptor/VotingDialog.tsx
 msgid "Cast your vote"
@@ -1281,8 +1278,8 @@ msgstr ""
 #. placeholder {0}: currentNetwork?.chainId ?? currentChainId
 #. placeholder {0}: nextNetwork?.chainId ?? nextChainId
 #: packages/mask/popups/pages/Wallet/Interaction/SwitchChainRequest.tsx
-msgid "Chain ID: {0}"
-msgstr ""
+#~ msgid "Chain ID: {0}"
+#~ msgstr ""
 
 #: packages/mask/popups/pages/Personas/ConnectWallet/index.tsx
 #: packages/plugins/Web3Profile/src/SiteAdaptor/components/Lens/HandlerDescription.tsx
@@ -1555,7 +1552,6 @@ msgstr "已完成"
 #: packages/mask/popups/modals/SetBackupPasswordModal/index.tsx
 #: packages/mask/popups/pages/Personas/PersonaAvatarSetting/index.tsx
 #: packages/mask/popups/pages/Wallet/EditNetwork/index.tsx
-#: packages/mask/popups/pages/Wallet/Interaction/interaction.tsx
 #: packages/plugins/FileService/src/SiteAdaptor/components/FileBrowser.tsx
 #: packages/plugins/FileService/src/SiteAdaptor/components/Terms.tsx
 #: packages/plugins/FileService/src/SiteAdaptor/modals/RenameModal/RenameDialog.tsx
@@ -1709,8 +1705,8 @@ msgstr ""
 
 #: packages/mask/popups/pages/Wallet/Interaction/AddChainRequest.tsx
 #: packages/mask/popups/pages/Wallet/Interaction/SwitchChainRequest.tsx
-msgid "Connect with Mask Wallet"
-msgstr ""
+#~ msgid "Connect with Mask Wallet"
+#~ msgstr ""
 
 #: packages/mask/popups/pages/Wallet/SyncTwitterCookies/index.tsx
 #~ msgid "Connect your Firefly App"
@@ -1779,7 +1775,6 @@ msgstr ""
 msgid "Contacts"
 msgstr "联系人"
 
-#: packages/mask/dashboard/pages/CreateMaskWallet/FireflyWallet/index.tsx
 #: packages/mask/dashboard/pages/SetupPersona/Mnemonic/index.tsx
 #: packages/mask/dashboard/pages/SetupPersona/Recovery/Local.tsx
 #: packages/mask/dashboard/pages/SetupPersona/Recovery/Phrase.tsx
@@ -1789,7 +1784,6 @@ msgstr "联系人"
 msgid "Continue"
 msgstr "继续"
 
-#: packages/mask/popups/components/UnlockERC20Token/index.tsx
 #: packages/plugins/Approval/src/SiteAdaptor/ApprovalTokenContent.tsx
 #: packages/shared/src/UI/components/CoinMetadataTable/index.tsx
 msgid "Contract"
@@ -1808,7 +1802,6 @@ msgstr ""
 msgid "Contract Deployment {0}"
 msgstr ""
 
-#: packages/mask/popups/components/TransactionPreview/index.tsx
 #: packages/shared/src/UI/translate.ts
 msgid "Contract Interaction"
 msgstr "合约交互"
@@ -1889,12 +1882,12 @@ msgid "Create"
 msgstr "创建"
 
 #: packages/mask/dashboard/pages/CreateMaskWallet/FireflyWallet/index.tsx
-msgid "Create a Firefly.social wallet"
-msgstr ""
+#~ msgid "Create a Firefly.social wallet"
+#~ msgstr ""
 
 #: packages/mask/dashboard/pages/CreateMaskWallet/FireflyWallet/index.tsx
-msgid "Create a Firefly.social wallet using an X account"
-msgstr ""
+#~ msgid "Create a Firefly.social wallet using an X account"
+#~ msgstr ""
 
 #: packages/mask/popups/pages/Wallet/components/ImportCreateWallet/index.tsx
 #~ msgid "Create a New Wallet"
@@ -2056,7 +2049,6 @@ msgstr ""
 msgid "Dark"
 msgstr "深色"
 
-#: packages/mask/popups/pages/Wallet/Interaction/TransactionRequest.tsx
 #: packages/plugins/Trader/src/SiteAdaptor/trader/views/BridgeConfirm.tsx
 #: packages/plugins/Trader/src/SiteAdaptor/trader/views/Confirm.tsx
 msgid "Data"
@@ -2143,8 +2135,8 @@ msgid "Deploy a SmartPay wallet on Polygon network."
 msgstr ""
 
 #: packages/mask/popups/components/TransactionPreview/index.tsx
-msgid "Deploy Contract"
-msgstr ""
+#~ msgid "Deploy Contract"
+#~ msgstr ""
 
 #: packages/shared/src/UI/translate.ts
 msgid "Deploy Smarty Pay wallet"
@@ -2486,8 +2478,8 @@ msgid "Enter gas limit"
 msgstr ""
 
 #: packages/mask/popups/components/UnlockERC20Token/index.tsx
-msgid "Enter Max spend limit"
-msgstr "输入最大支出限额"
+#~ msgid "Enter Max spend limit"
+#~ msgstr "输入最大支出限额"
 
 #: packages/plugins/RedPacket/src/SiteAdaptor/SolanaRedpacketDialog/CreateRedpacket.tsx
 #: packages/plugins/RedPacket/src/SiteAdaptor/views/CreateTokenRedPacket.tsx
@@ -2665,8 +2657,8 @@ msgid "Failed to load {0}. Click to retry."
 msgstr "加载 {0} 失败，请点击重试。"
 
 #: packages/mask/dashboard/pages/CreateMaskWallet/FireflyWallet/index.tsx
-msgid "Failed to login firefly"
-msgstr ""
+#~ msgid "Failed to login firefly"
+#~ msgstr ""
 
 #: packages/shared/src/UI/translate.ts
 msgid "Failed to refund Lucky Drop."
@@ -2889,8 +2881,8 @@ msgstr ""
 
 #. placeholder {0}: transaction.formattedTransaction.popup.method
 #: packages/mask/popups/pages/Wallet/Interaction/TransactionRequest.tsx
-msgid "Function: {0}"
-msgstr "功能：{0}"
+#~ msgid "Function: {0}"
+#~ msgstr "功能：{0}"
 
 #: packages/web3-providers/src/GoPlusLabs/rules.ts
 msgid "Functions that can suspend trading"
@@ -2904,8 +2896,6 @@ msgstr ""
 msgid "funding received"
 msgstr ""
 
-#: packages/mask/popups/components/TransactionPreview/index.tsx
-#: packages/mask/popups/components/UnlockERC20Token/index.tsx
 #: packages/mask/popups/modals/GasSettingModal/index.tsx
 #: packages/mask/popups/pages/Wallet/Transfer/FungibleTokenSection.tsx
 #: packages/plugins/RedPacket/src/SiteAdaptor/SolanaRedpacketDialog/CreateRedpacket.tsx
@@ -3043,8 +3033,8 @@ msgstr ""
 
 #. placeholder {0}: token?.symbol || ''
 #: packages/mask/popups/components/UnlockERC20Token/index.tsx
-msgid "Give permission to access <0/> your {0}?"
-msgstr ""
+#~ msgid "Give permission to access <0/> your {0}?"
+#~ msgstr ""
 
 #: packages/plugins/VCent/src/SiteAdaptor/TweetDialog.tsx
 msgid "Go"
@@ -3725,7 +3715,6 @@ msgstr "市值"
 #~ msgid "Mask Community $ARB Giveaway"
 #~ msgstr ""
 
-#: packages/mask/dashboard/pages/CreateMaskWallet/FireflyWallet/index.tsx
 #: packages/mask/popups/pages/RequestPermission/RequestPermission.tsx
 msgid "Mask needs the following permissions"
 msgstr "Mask Network需要以下权限"
@@ -3747,7 +3736,6 @@ msgstr ""
 msgid "Mask Network requires you to authorize the following websites before using it."
 msgstr ""
 
-#: packages/mask/popups/components/UnlockERC20Token/index.tsx
 #: packages/mask/popups/pages/Wallet/Transfer/FungibleTokenSection.tsx
 msgid "Max"
 msgstr "最大"
@@ -3935,8 +3923,8 @@ msgstr "详细信息"
 #. placeholder {0}: String(currentMessageIndex + 1)
 #. placeholder {1}: String(totalMessages)
 #: packages/mask/popups/pages/Wallet/Interaction/interaction.tsx
-msgid "Multiple transaction requests {0} / {1}"
-msgstr "多笔交易请求 {0}/ {1}"
+#~ msgid "Multiple transaction requests {0} / {1}"
+#~ msgstr "多笔交易请求 {0}/ {1}"
 
 #: packages/plugins/Snapshot/src/SiteAdaptor/ProfileProposalList.tsx
 msgid "My vote"
@@ -5012,8 +5000,8 @@ msgid "Refunding"
 msgstr "退款中"
 
 #: packages/mask/popups/pages/Wallet/Interaction/interaction.tsx
-msgid "Reject {totalMessages} Transactions"
-msgstr ""
+#~ msgid "Reject {totalMessages} Transactions"
+#~ msgstr ""
 
 #: packages/mask/content-script/components/InjectedComponents/ProfileTabContent.tsx
 #: packages/plugins/Snapshot/src/SiteAdaptor/LoadingFailCard.tsx
@@ -5321,7 +5309,6 @@ msgstr ""
 msgid "Sell Tax: {0}"
 msgstr ""
 
-#: packages/mask/popups/components/TransactionPreview/index.tsx
 #: packages/mask/popups/pages/Wallet/components/ActionGroup/index.tsx
 #: packages/mask/popups/pages/Wallet/components/ActivityList/ActivityItem.tsx
 #: packages/mask/popups/pages/Wallet/ContactList/index.tsx
@@ -5457,7 +5444,6 @@ msgid "Show tokens with value less than $1"
 msgstr "显示价值小于$1 的代币"
 
 #: packages/mask/popups/pages/Personas/PersonaSignRequest/index.tsx
-#: packages/mask/popups/pages/Wallet/Interaction/WalletSignRequest.tsx
 msgid "Sign"
 msgstr "签名"
 
@@ -5489,7 +5475,6 @@ msgstr "消息签名"
 msgid "Since X is now using the new domain name x.com, Mask Network requires users to grant new permissions in order to continue working on x.com."
 msgstr ""
 
-#: packages/mask/dashboard/pages/CreateMaskWallet/FireflyWallet/index.tsx
 #: packages/mask/popups/pages/RequestPermission/RequestPermission.tsx
 msgid "Sites"
 msgstr "站点"
@@ -5586,8 +5571,8 @@ msgid "Speed Up"
 msgstr "加速"
 
 #: packages/mask/popups/components/UnlockERC20Token/index.tsx
-msgid "Spend limit requested by"
-msgstr "支出限额请求者"
+#~ msgid "Spend limit requested by"
+#~ msgstr "支出限额请求者"
 
 #: packages/mask/popups/modals/GasSettingModal/GasSettingDialog.tsx
 msgid "Spend more transaction fees to cancel the previous transaction."
@@ -5806,8 +5791,8 @@ msgid "The {0} is in progress. You can check its status in History after exiting
 msgstr ""
 
 #: packages/mask/popups/components/UnlockERC20Token/index.tsx
-msgid "The approval for this contract will be revoked in case of the amount is 0."
-msgstr ""
+#~ msgid "The approval for this contract will be revoked in case of the amount is 0."
+#~ msgstr ""
 
 #: packages/mask/popups/components/SignRequestInfo/index.tsx
 msgid "The chainID is not equal to the currently connected one."
@@ -5970,8 +5955,8 @@ msgid "There is no up bound of token transactions. If this kind of limit exists,
 msgstr ""
 
 #: packages/mask/popups/pages/Wallet/Interaction/interaction.tsx
-msgid "There was a network or RPC provider error, please try again later!"
-msgstr "网络或RPC提供方出现错误，请稍后再试 ！"
+#~ msgid "There was a network or RPC provider error, please try again later!"
+#~ msgstr "网络或RPC提供方出现错误，请稍后再试 ！"
 
 #: packages/mask/content-script/components/InjectedComponents/ProfileTabContent.tsx
 msgid "There's no content associated with this address."
@@ -5992,12 +5977,12 @@ msgstr "此地址可能是欺诈地址。"
 
 #. placeholder {0}: String(token?.symbol)
 #: packages/mask/popups/components/UnlockERC20Token/index.tsx
-msgid "This allows the third party to spend {value} {0} from your current balance."
-msgstr ""
+#~ msgid "This allows the third party to spend {value} {0} from your current balance."
+#~ msgstr ""
 
 #: packages/mask/popups/components/UnlockERC20Token/index.tsx
-msgid "This allows the third party to spend all your token balance until it reaches the cap or you revoke the spending cap. If this is not intended, consider setting a lower spending cap."
-msgstr "这允许第三方使用您所有的代币余额，直到达到上限或您取消支出上限为止。 如果不打算这样做，则考虑设定较低的支出上限。"
+#~ msgid "This allows the third party to spend all your token balance until it reaches the cap or you revoke the spending cap. If this is not intended, consider setting a lower spending cap."
+#~ msgstr "这允许第三方使用您所有的代币余额，直到达到上限或您取消支出上限为止。 如果不打算这样做，则考虑设定较低的支出上限。"
 
 #. placeholder {0}: duplicated.name
 #: packages/mask/popups/pages/Wallet/EditNetwork/useWarnings.ts
@@ -6087,8 +6072,8 @@ msgid "This request has been expired."
 msgstr ""
 
 #: packages/mask/popups/pages/Wallet/Interaction/interaction.tsx
-msgid "This request may be a phishing attach. I understand this and want to continue."
-msgstr ""
+#~ msgid "This request may be a phishing attach. I understand this and want to continue."
+#~ msgstr ""
 
 #: packages/mask/popups/components/SignRequestInfo/index.tsx
 msgid "This request should only be sign in the future."
@@ -6202,15 +6187,14 @@ msgstr ""
 #~ msgid "To verify your X account and record it on the NextID, you will need to send a post for the verification."
 #~ msgstr ""
 
-#: packages/mask/popups/pages/Wallet/Interaction/WatchTokenRequest.tsx
 #: packages/plugins/ProfileCard/src/SiteAdaptor/index.tsx
 #: packages/shared/src/UI/modals/ApplicationBoardModal/ApplicationSettingPluginSwitch.tsx
 msgid "Token"
 msgstr ""
 
 #: packages/mask/popups/pages/Wallet/Interaction/WatchTokenRequest.tsx
-msgid "Token Address"
-msgstr ""
+#~ msgid "Token Address"
+#~ msgstr ""
 
 #: packages/plugins/GoPlusSecurity/src/SiteAdaptor/components/TokenPanel.tsx
 msgid "Token Contract Address"
@@ -6253,8 +6237,8 @@ msgid "Token unlocked"
 msgstr ""
 
 #: packages/mask/popups/pages/Wallet/Interaction/WatchTokenRequest.tsx
-msgid "Token Value"
-msgstr ""
+#~ msgid "Token Value"
+#~ msgstr ""
 
 #: packages/mask/popups/pages/Wallet/components/WalletAssets/index.tsx
 msgid "Tokens"
@@ -6652,8 +6636,8 @@ msgid "View"
 msgstr "查看"
 
 #: packages/mask/popups/pages/Wallet/Interaction/TransactionRequest.tsx
-msgid "View full transaction details"
-msgstr "查看交易详情"
+#~ msgid "View full transaction details"
+#~ msgstr "查看交易详情"
 
 #: packages/plugins/ProfileCard/src/SiteAdaptor/index.tsx
 msgid "View multiple accounts Web3 profile by hovering over the mini Mask icon at the corner of Avatar or token tags in timeline."

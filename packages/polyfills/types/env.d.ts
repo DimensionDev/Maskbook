@@ -2,8 +2,6 @@ declare module NodeJS {
     interface ProcessEnv {
         readonly NODE_ENV: 'development' | 'production' | 'test'
         readonly MASK_MIXPANEL: 'enabled' | 'disabled'
-        readonly FIREFLY_X_CLIENT_ID: string
-        readonly FIREFLY_X_CLIENT_SECRET: string
         /**
          * Run skip tests like
          * RUN_SKIP_TESTS=1 pnpm test

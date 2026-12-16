@@ -19,10 +19,7 @@ export { RedPacket } from './RedPacket/index.js'
 export { SnapshotSearch } from './Snapshot/index.js'
 export { Snapshot } from './Snapshot/index.js'
 
-export {
-    EVMWalletProviders,
-    FireflyEmbeddedWalletProviderInstance as FireflyEmbeddedWalletProvider,
-} from './Web3/EVM/providers/index.js'
+export { EVMWalletProviders } from './Web3/EVM/providers/index.js'
 
 // Web3
 export { getConnection } from './Web3/Router/apis/getConnection.js'
@@ -91,12 +88,6 @@ export {
     FIREFLY_ASSETS_SUPPORTED_CHAINS,
     isFireflyAssetsSupportedChain,
     getWalletPortfolioTotalValue,
-    // Embedded wallet (replaces @privy-io/react-auth)
-    FireflyEmbeddedWalletClient,
-    FireflyEmbeddedProvider,
-    createFireflyEmbeddedWallet,
-    PRIVY_SUPPORTED_CHAINS,
-    type FireflyEmbeddedWallet,
 } from './Firefly/index.js'
 
 // FiatCurrencyRate

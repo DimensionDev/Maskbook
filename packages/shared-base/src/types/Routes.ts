@@ -23,8 +23,6 @@ export enum DashboardRoutes {
     SignUp = '/sign-up',
     SignIn = '/sign-in',
     Personas = '/personas',
-    CreateMaskWallet = '/create-mask-wallet',
-    CreateFireflyWallet = '/create-mask-wallet/firefly',
 }
 
 export enum PopupModalRoutes {
@@ -50,7 +48,6 @@ export enum PopupRoutes {
     AddToken = '/wallet/addToken',
     TokenDetail = '/wallet/token-detail',
     TransactionDetail = '/wallet/transaction-detail',
-    ContractInteraction = '/wallet/contract-interaction',
     Transfer = '/wallet/transfer',
     Contacts = '/wallet/contacts',
     NetworkManagement = '/wallet/network-management',

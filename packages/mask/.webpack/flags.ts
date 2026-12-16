@@ -35,8 +35,6 @@ export interface BuildFlags {
     sourceMapPreference?: boolean | string
     /** @default true */
     sourceMapHideFrameworks?: boolean | undefined
-    FIREFLY_X_CLIENT_ID?: string
-    FIREFLY_X_CLIENT_SECRET?: string
 }
 export type NormalizedFlags = Required<BuildFlags>
 export function normalizeBuildFlags(flags: BuildFlags): NormalizedFlags {
@@ -50,8 +48,6 @@ export function normalizeBuildFlags(flags: BuildFlags): NormalizedFlags {
         reactCompiler = false,
         lavamoat = false,
         csp = false,
-        FIREFLY_X_CLIENT_ID = '',
-        FIREFLY_X_CLIENT_SECRET = '',
     } = flags
     let {
         hmr = mode === 'development',
@@ -89,9 +85,6 @@ export function normalizeBuildFlags(flags: BuildFlags): NormalizedFlags {
         devtoolsEditorURI,
         // CI / profiling
         profiling,
-        //  Secrets
-        FIREFLY_X_CLIENT_ID,
-        FIREFLY_X_CLIENT_SECRET,
     }
 }
 
@@ -125,8 +118,6 @@ export function computeCacheKey(flags: Required<BuildFlags>, computedFlags: Comp
         '1',
         'node' + process.version,
         flags.mode,
-        flags.FIREFLY_X_CLIENT_ID || process.env.FIREFLY_X_CLIENT_ID || '',
-        flags.FIREFLY_X_CLIENT_SECRET || process.env.FIREFLY_X_CLIENT_SECRET || '',
         computedFlags.reactProductionProfiling, // it will affect module resolution of react-dom
         flags.devtools, // it will affect module resolution of react-refresh-webpack-plugin/client/ReactRefreshEntry.js
         flags.reactRefresh, // it will affect all TSX files

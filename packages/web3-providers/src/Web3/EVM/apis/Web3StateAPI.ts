@@ -18,19 +18,11 @@ import defer * as TransactionFormatter from '../state/TransactionFormatter.js'
 import defer * as IdentityService from '../state/IdentityService.js'
 import defer * as BalanceNotifier from '../state/BalanceNotifier.js'
 import defer * as BlockNumberNotifier from '../state/BlockNumberNotifier.js'
-import defer * as Message from '../state/Message.js'
 import defer * as Network from '../state/Network.js'
 import type { WalletAPI } from '../../../entry-types.js'
 import type { TransactionStorage } from '../../Base/state/Transaction.js'
 import { getEnumAsArray } from '@masknet/kit'
-import {
-    addressStorage,
-    networkStorage,
-    tokenStorage,
-    settingsStorage,
-    providerStorage,
-    FireflyWalletStorage,
-} from '../../Base/storage.js'
+import { addressStorage, networkStorage, tokenStorage, settingsStorage, providerStorage } from '../../Base/storage.js'
 
 // If you use defer loading you will miss the subscription time.
 import * as TransactionWatcher from '../state/TransactionWatcher.js'
@@ -47,34 +39,28 @@ export async function createEVMState(context: WalletAPI.IOContext): Promise<Web3
     const { value: riskWarning } = InMemoryStorages.Web3.createSubScope(`${NetworkPluginID.PLUGIN_EVM}_RiskWarning`, {
         value: {},
     }).storage
-    const { messages } = PersistentStorages.Web3.createSubScope(`${NetworkPluginID.PLUGIN_EVM}_Message`, {
-        messages: {},
-    }).storage
 
-    const [address, network, token, settings, provider, { baseHostedStorage }] = await Promise.all([
+    const [address, network, token, settings, provider] = await Promise.all([
         addressStorage(NetworkPluginID.PLUGIN_EVM),
         networkStorage(NetworkPluginID.PLUGIN_EVM),
         tokenStorage(NetworkPluginID.PLUGIN_EVM),
         settingsStorage(NetworkPluginID.PLUGIN_EVM),
         providerStorage(NetworkPluginID.PLUGIN_EVM, getDefaultChainId(), getDefaultProviderType()),
-        FireflyWalletStorage(),
 
         nameService.initializedPromise,
         transaction.initializedPromise,
         riskWarning.initializedPromise,
-        messages.initializedPromise,
     ] as const)
 
     const state: Web3State = lazyObject({
         Settings: () => new Settings.EVMSettings(settings),
-        Provider: () => new Provider.EVMProvider(context, provider, baseHostedStorage),
+        Provider: () => new Provider.EVMProvider(context, provider),
         BalanceNotifier: () => new BalanceNotifier.EVMBalanceNotifier(),
         BlockNumberNotifier: () => new BlockNumberNotifier.EVMBlockNumberNotifier(),
         Network: () => new Network.EVMNetwork(NetworkPluginID.PLUGIN_EVM, network.networkID, network.networks),
         AddressBook: () => new AddressBook.EVMAddressBook(address),
         IdentityService: () => new IdentityService.EVMIdentityService(),
         NameService: () => new NameService.EVMNameService(nameService),
-        Message: () => new Message.EVMMessage(context.MessageContext, messages),
         Token: () => new Token.EVMToken({ account: state.Provider?.account, chainId: state.Provider?.chainId }, token),
         Transaction: () =>
             new Transaction.EVMTransaction(

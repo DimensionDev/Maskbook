@@ -1,4 +1,4 @@
-import { PersonaContext, LinguiProviderHMR, PrivySetup, SharedContextProvider } from '@masknet/shared'
+import { PersonaContext, LinguiProviderHMR, SharedContextProvider } from '@masknet/shared'
 import { jsxCompose, MaskMessages, PopupRoutes } from '@masknet/shared-base'
 import { DialogStackingProvider, MaskThemeProvider } from '@masknet/theme'
 import { EVMWeb3ContextProvider, RootWeb3ContextProvider } from '@masknet/web3-hooks-base'
@@ -150,7 +150,6 @@ export default function Popups() {
     )(
         cloneElement,
         <>
-            <PrivySetup />
             {/* https://github.com/TanStack/query/issues/5417 */}
             {process.env.NODE_ENV === 'development' ?
                 <Suspense fallback={null}>

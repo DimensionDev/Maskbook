@@ -4,20 +4,6 @@ export const FIREFLY_BASE_URL = 'https://api.firefly.land'
 export const FIREFLY_SITE_URL = 'https://firefly.social'
 
 /**
- * Chains supported by the Firefly embedded wallet. Kept under the historical
- * name so existing call sites are unchanged after the Privy removal.
- */
-export const PRIVY_SUPPORTED_CHAINS = [
-    ChainId.Mainnet,
-    ChainId.Base,
-    ChainId.BSC,
-    ChainId.Optimism,
-    ChainId.Polygon,
-    ChainId.Arbitrum,
-    ChainId.Celo,
-]
-
-/**
  * EVM chains covered by the Firefly wallet endpoints (Zerion-backed upstream).
  * Used by `/v1/wallet_history/transactions`.
  */

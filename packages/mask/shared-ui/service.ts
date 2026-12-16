@@ -19,7 +19,6 @@ import type {
     SettingsService,
     SiteAdaptorService,
     Services as ServicesType,
-    WalletService,
     // eslint-disable-next-line import/no-restricted-paths
 } from '../background/services/types.js'
 import { setDebugObject } from '@masknet/shared-base'
@@ -39,7 +38,6 @@ export const Services: ServicesType = {
     Helper: add<HelperService>('Helper'),
     SiteAdaptor: add<SiteAdaptorService>('SiteAdaptor'),
     Settings: add<SettingsService>('Settings'),
-    Wallet: add<WalletService>('Wallet'),
 }
 setDebugObject('Services', Services)
 export default Services

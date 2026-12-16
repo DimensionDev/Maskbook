@@ -88,8 +88,6 @@ export interface Web3Provider {
 export type Signature = string
 export type GasOption = never
 export type Block = BlockResponse
-export type MessageRequest = never
-export type MessageResponse = never
 export type Operation = never
 export type Transaction = SolanaTransaction | LegacyTransaction
 export type TransactionReceipt = never
@@ -102,8 +100,6 @@ export type Web3State = Web3StateShared<
     SchemaType,
     ProviderType,
     NetworkType,
-    MessageRequest,
-    MessageResponse,
     Transaction,
     TransactionParameter
 >
@@ -116,8 +112,6 @@ export interface Web3Definition {
     NetworkType: NetworkType
     Signature: Signature
     GasOption: GasOption
-    MessageRequest: MessageRequest
-    MessageResponse: MessageResponse
     Operation: Operation
     Transaction: Transaction
     TransactionReceipt: TransactionReceipt
