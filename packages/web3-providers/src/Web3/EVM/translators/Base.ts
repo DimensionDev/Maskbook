@@ -1,6 +1,6 @@
 import { BigNumber } from 'bignumber.js'
 import { GasOptionType, isLessThan, toFixed } from '@masknet/web3-shared-base'
-import { ChainId, formatWeiToGwei, PayloadEditor, ProviderType, type Translator } from '@masknet/web3-shared-evm'
+import { ChainId, formatWeiToGwei, PayloadEditor, type Translator } from '@masknet/web3-shared-evm'
 import type { ConnectionContext } from '../libs/ConnectionContext.js'
 import { EVMHub } from '../apis/HubAPI.js'
 import { EVMChainResolver } from '../apis/ResolverAPI.js'
@@ -15,17 +15,10 @@ export abstract class BaseTranslator implements Translator<ConnectionContext> {
         try {
             // add gas margin
             if (config.gas) {
-                if (context.providerType === ProviderType.Firefly) {
-                    config.gas = toHex(config.gas)
-                } else {
-                    const gas = toHex(
-                        BigNumber.max(
-                            toHex(config.gas),
-                            context.chainId === ChainId.Optimism ? 25_000 : 21_000,
-                        ).toFixed(0),
-                    )
-                    config.gas = gas
-                }
+                const gas = toHex(
+                    BigNumber.max(toHex(config.gas), context.chainId === ChainId.Optimism ? 25_000 : 21_000).toFixed(0),
+                )
+                config.gas = gas
             }
 
             // add gas price

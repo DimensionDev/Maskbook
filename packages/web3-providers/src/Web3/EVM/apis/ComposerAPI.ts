@@ -1,5 +1,4 @@
 import { Composer as EVMComposer } from '@masknet/web3-shared-evm'
-import { Nonce } from '../middleware/Nonce.js'
 import { Translator } from '../middleware/Translator.js'
 import { Interceptor } from '../middleware/Interceptor.js'
 import { RecentTransaction } from '../middleware/RecentTransaction.js'
@@ -14,7 +13,6 @@ export const Composer = {
 
         instance = EVMComposer.from<ConnectionContext>(
             new Permit(),
-            Nonce,
             new Translator(),
             new Interceptor(),
             new RecentTransaction(),

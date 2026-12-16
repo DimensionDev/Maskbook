@@ -71,7 +71,7 @@ export const ConnectedWallet = memo(function ConnectedWallet() {
             {account ?
                 <Box className={classes.wallet}>
                     <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                        <WalletAvatar size={24} className={classes.walletIcon} address={account} />
+                        <WalletAvatar size={24} className={classes.walletIcon} />
                         <Typography className={classes.walletInfo} component="div">
                             <Typography component="span" className={classes.address}>
                                 <FormattedAddress address={account} size={4} formatter={formatEthereumAddress} />

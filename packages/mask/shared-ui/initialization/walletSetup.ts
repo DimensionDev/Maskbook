@@ -1,4 +1,3 @@
-import Services from '#services'
 import { initWallet } from '@masknet/web3-providers'
 import {
     CrossIsolationMessages,
@@ -10,7 +9,6 @@ import {
 } from '@masknet/shared-base'
 import defer * as shared from '@masknet/shared'
 import { delay } from '@masknet/kit'
-import { openPopupWindow } from '../utils/openPopup.js'
 
 // The background opens the connect-wallet onboarding popup with the modal
 // route percent-encoded in the query ("…?from=%2Fselect-provider"), and
@@ -58,10 +56,6 @@ const { initialStateReady, allStatesReady } = initWallet(
                 }
                 shared.WalletConnectQRCodeModal.close()
             },
-        },
-        MessageContext: {
-            openPopupWindow,
-            send: Services.Wallet.send,
         },
     },
     {

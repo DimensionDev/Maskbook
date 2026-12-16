@@ -1,5 +1,4 @@
 import { MutationObserverWatcher } from '@dimensiondev/holoflows-kit'
-import { PrivySetup } from '@masknet/shared'
 import { ValueRef } from '@masknet/shared-base'
 import { useValueRef } from '@masknet/shared-base-ui'
 import { RootWeb3ContextProvider } from '@masknet/web3-hooks-base'
@@ -29,7 +28,6 @@ export function injectToolboxHintAtTwitter(signal: AbortSignal, category: 'walle
     })
     attachReactTreeWithContainer(watcher.firstDOMProxy.afterShadow, { signal }).render(
         <RootWeb3ContextProvider>
-            <PrivySetup />
             <ToolboxHintAtTwitter category={category} />
         </RootWeb3ContextProvider>,
     )

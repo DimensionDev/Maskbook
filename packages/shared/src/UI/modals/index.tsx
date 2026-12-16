@@ -1,7 +1,6 @@
 import { NetworkPluginID } from '@masknet/shared-base'
 import { RootWeb3ContextProvider } from '@masknet/web3-hooks-base'
 import { memo } from 'react'
-import { PrivySetup } from '../components/Privy/Setup.js'
 import { ApplicationBoardModal, ApplicationBoardSettingsModal } from './ApplicationBoardModal/index.js'
 import { ConfirmDialogComponent } from './ConfirmDialog/index.js'
 import { ConfirmModal } from './ConfirmModal/index.js'
@@ -24,7 +23,6 @@ export * from './modals.js'
 export const Modals = memo(function Modals() {
     return (
         <RootWeb3ContextProvider>
-            <PrivySetup />
             <ConnectWalletModal ref={modals.ConnectWalletModal.register} />
             <WalletConnectQRCodeModal ref={modals.WalletConnectQRCodeModal.register} />
             <ConfirmDialogComponent ref={modals.ConfirmDialog.register} />

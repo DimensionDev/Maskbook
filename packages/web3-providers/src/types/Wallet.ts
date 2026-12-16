@@ -1,15 +1,6 @@
 import type { Subscription } from 'use-subscription'
 import type { Emitter } from '@servie/events'
-import type {
-    ECKeyIdentifier,
-    Account,
-    Wallet,
-    PopupRoutes,
-    PopupRoutesParamsMap,
-    SignMessage,
-} from '@masknet/shared-base'
-import type { JsonRpcRequest, JsonRpcResponse } from '@masknet/web3-shared-base'
-import type { TransactionOptions } from '@masknet/web3-shared-evm'
+import type { ECKeyIdentifier, Account, Wallet, SignMessage } from '@masknet/shared-base'
 
 export namespace WalletAPI {
     export interface ProviderEvents<ChainId, ProviderType> {
@@ -39,17 +30,7 @@ export namespace WalletAPI {
         identifier?: ECKeyIdentifier,
         silent?: boolean,
     ) => Promise<string>
-    export interface MessageIOContext {
-        /** Send request to native API, for a risky request will be added into the waiting queue. */
-        send(payload: JsonRpcRequest, options: TransactionOptions): Promise<JsonRpcResponse>
-        /** Open popup window */
-        openPopupWindow<T extends PopupRoutes>(
-            route: T,
-            params: T extends keyof PopupRoutesParamsMap ? PopupRoutesParamsMap[T] : undefined,
-        ): Promise<void>
-    }
     export interface IOContext {
-        MessageContext: MessageIOContext
         WalletConnectContext: WalletConnectIOContext
     }
     export interface Provider<ChainId, ProviderType> {

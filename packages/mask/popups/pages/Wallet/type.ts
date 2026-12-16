@@ -1,11 +1,3 @@
-import type {
-    JsonRpcRequest,
-    TransactionDescriptor,
-    TransactionContext,
-    GasOptionType,
-} from '@masknet/web3-shared-base'
-import type { ChainId, TransactionParameter, Transaction } from '@masknet/web3-shared-evm'
-
 export enum ReplaceType {
     CANCEL = 'CANCEL',
     SPEED_UP = 'SPEED_UP',
@@ -30,19 +22,6 @@ export interface GasSetting {
     maxPriorityFeePerGas?: string
     maxFeePerGas?: string
     paymentToken?: string
-}
-
-export interface TransactionDetail {
-    gasOptionType?: GasOptionType
-    payload: JsonRpcRequest
-    computedPayload: Partial<Transaction>
-    formattedTransaction?: TransactionDescriptor<ChainId, Transaction, TransactionParameter>
-    transactionContext?: TransactionContext<ChainId, TransactionParameter>
-
-    maxFeePerGas?: string
-    maxPriorityFeePerGas?: string
-    gasPrice?: string
-    gas?: string
 }
 
 export enum TransferTabType {

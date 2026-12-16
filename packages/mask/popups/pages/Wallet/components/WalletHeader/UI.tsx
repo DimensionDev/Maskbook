@@ -1,16 +1,13 @@
 import { Trans } from '@lingui/react/macro'
 import { Icons } from '@masknet/icons'
 import { ChainIcon, CopyButton, FormattedAddress, ImageIcon } from '@masknet/shared'
-import { PersistentStorages } from '@masknet/shared-base'
 import { makeStyles, TextOverflowTooltip } from '@masknet/theme'
 import { EVMExplorerResolver } from '@masknet/web3-providers'
-import { isSameAddress, type ReasonableNetwork } from '@masknet/web3-shared-base'
+import type { ReasonableNetwork } from '@masknet/web3-shared-base'
 import { formatEthereumAddress, type ChainId, type NetworkType, type SchemaType } from '@masknet/web3-shared-evm'
 import { Box, Link, Typography } from '@mui/material'
-import { useFireflyEmbeddedWallets } from '@masknet/web3-hooks-base'
-import { memo, useMemo, type MouseEvent } from 'react'
+import { memo, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useSubscription } from 'use-subscription'
 import { WalletAvatar } from '../../../../components/WalletAvatar/index.js'
 import { ActionGroup } from '../ActionGroup/index.js'
 import { WalletAssetsValue } from './WalletAssetsValue.js'
@@ -142,16 +139,10 @@ export const WalletHeaderUI = memo<WalletHeaderUIProps>(function WalletHeaderUI(
     origin,
 }) {
     const { classes, cx } = useStyles({ disabled })
-    const { wallets: fireflyWallets } = useFireflyEmbeddedWallets()
-    const isFireflyWallet = useMemo(
-        () => fireflyWallets.some((w) => isSameAddress(w.address, address)),
-        [fireflyWallets, address],
-    )
-    const fireflyAccount = useSubscription(PersistentStorages.Settings.storage.firefly_account.subscription)
     const addressLink = EVMExplorerResolver.addressLink(chainId, address)
 
     const networkName = currentNetwork?.name || currentNetwork?.fullName
-    const walletName = (isFireflyWallet ? fireflyAccount.displayName : undefined) || formatEthereumAddress(address, 4)
+    const walletName = formatEthereumAddress(address, 4)
 
     const navigate = useNavigate()
 
@@ -191,7 +182,7 @@ export const WalletHeaderUI = memo<WalletHeaderUIProps>(function WalletHeaderUI(
                         if (disabled) return
                         onActionClick()
                     }}>
-                    <WalletAvatar address={address} size={30} />
+                    <WalletAvatar size={30} />
                     <Box sx={{ ml: 0.5, overflow: 'hidden' }}>
                         <TextOverflowTooltip title={walletName}>
                             <Typography className={classes.nickname}>{walletName}</Typography>

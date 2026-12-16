@@ -4,7 +4,6 @@ import { BottomNavigationAction, Box, type BoxProps } from '@mui/material'
 import { Icons } from '@masknet/icons'
 import { makeStyles } from '@masknet/theme'
 import { PopupRoutes } from '@masknet/shared-base'
-import { useMessages } from '@masknet/web3-hooks-base'
 
 const useStyle = makeStyles()((theme) => ({
     container: {
@@ -46,8 +45,6 @@ const BottomNavLink = memo<LinkProps>(function BottomNavLink({ children, to }) {
 export const Navigator = memo(function Navigator({ className, ...rest }: BoxProps) {
     const { classes, cx } = useStyle()
 
-    const messages = useMessages()
-
     return (
         <Box className={cx(classes.container, className)} {...rest}>
             <BottomNavLink to={PopupRoutes.Personas}>
@@ -62,7 +59,7 @@ export const Navigator = memo(function Navigator({ className, ...rest }: BoxProp
                 <BottomNavigationAction
                     tabIndex={-1}
                     showLabel={false}
-                    icon={messages.length ? <Icons.BusyWalletNav size={28} /> : <Icons.WalletNav size={28} />}
+                    icon={<Icons.WalletNav size={28} />}
                     className={classes.action}
                 />
             </BottomNavLink>

@@ -14,10 +14,8 @@ import { RabbyProvider } from './Rabby.js'
 import { CloverProvider } from './Clover.js'
 import { OperaProvider } from './Opera.js'
 import { ZerionProvider } from './Zerion.js'
-import { FireflyEmbeddedWalletProvider, setFireflyEmbeddedWalletProviderInstance } from './FireflyEmbedded.js'
 import { EVMCustomEventProvider } from './CustomEvent.js'
 import type { WalletAPI } from '../../../entry-types.js'
-import type { BaseHostedStorage } from './BaseHosted.js'
 import { TrustProvider } from './Trust.js'
 import { TokenPocketProvider } from './TokenPocket.js'
 import { CryptoProvider } from './Crypto.js'
@@ -27,12 +25,10 @@ export interface EVMWalletProvider extends WalletAPI.Provider<ChainId, ProviderT
     createWeb3Provider(options?: WalletAPI.ProviderOptions<ChainId>): Web3Provider
 }
 
-export { FireflyEmbeddedWalletProviderInstance } from './FireflyEmbedded.js'
 export let EVMWalletProviders: ReturnType<typeof createEVMWalletProviders>
-export function createEVMWalletProviders(context: WalletAPI.IOContext, hostStorage: BaseHostedStorage) {
+export function createEVMWalletProviders(context: WalletAPI.IOContext) {
     const p = {
         [ProviderType.None]: new EVMNoneProvider(),
-        [ProviderType.Firefly]: new FireflyEmbeddedWalletProvider(hostStorage),
         [ProviderType.Browser]: new BrowserProvider(),
         [ProviderType.MetaMask]: new MetaMaskProvider(),
         [ProviderType.WalletConnect]:
@@ -53,6 +49,5 @@ export function createEVMWalletProviders(context: WalletAPI.IOContext, hostStora
         [ProviderType.CustomEvent]: new EVMCustomEventProvider(),
     } satisfies Record<ProviderType, EVMWalletProvider>
     EVMWalletProviders = p
-    setFireflyEmbeddedWalletProviderInstance(p[ProviderType.Firefly])
     return p
 }

@@ -23,7 +23,6 @@ export function startServices() {
     setup('Helper', () => import(/* webpackMode: 'eager' */ './helper/index.js'))
     setup('SiteAdaptor', () => import(/* webpackMode: 'eager' */ './site-adaptors/index.js'))
     setup('Settings', () => import(/* webpackMode: 'eager' */ './settings/index.js'), false)
-    setup('Wallet', () => import(/* webpackMode: 'eager' */ './wallet/services/index.js'))
     if (import.meta.webpackHot) {
         import.meta.webpackHot.accept(['./crypto'], () => hmr.dispatchEvent(new Event('Crypto')))
         import.meta.webpackHot.accept(['./identity'], () => hmr.dispatchEvent(new Event('Identity')))
@@ -31,7 +30,6 @@ export function startServices() {
         import.meta.webpackHot.accept(['./helper'], () => hmr.dispatchEvent(new Event('Helper')))
         import.meta.webpackHot.accept(['./settings'], () => hmr.dispatchEvent(new Event('Settings')))
         import.meta.webpackHot.accept(['./site-adaptors'], () => hmr.dispatchEvent(new Event('SiteAdaptor')))
-        import.meta.webpackHot.accept(['./wallet/services'], () => hmr.dispatchEvent(new Event('Wallet')))
     }
     setDebugObject('Service', DebugService)
 
