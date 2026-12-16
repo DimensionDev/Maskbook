@@ -6,6 +6,7 @@ import { useChainContext, useChainIdSupport, useFungibleToken, useFungibleTokenB
 import { EVMExplorerResolver } from '@masknet/web3-providers'
 import { CopyButton, TokenIcon } from '@masknet/shared'
 import { Icons } from '@masknet/icons'
+import { BigNumber } from 'bignumber.js'
 import { isGreaterThan, isZero, leftShift, rightShift } from '@masknet/web3-shared-base'
 import { GasSettingMenu } from '../GasSettingMenu/index.js'
 import type { TransactionDetail } from '../../pages/Wallet/type.js'
@@ -201,8 +202,17 @@ export const UnlockERC20Token = memo<UnlockERC20TokenProps>(function UnlockERC20
                     placeholder={t`Enter Max spend limit`}
                     value={value}
                     onChange={(e) => {
-                        setValue(e.target.value)
-                        handleChange(rightShift(e.target.value, token?.decimals).toString())
+                        const nextValue = e.target.value
+                        setValue(nextValue)
+                        const trimmed = nextValue.trim()
+                        if (!trimmed) {
+                            handleChange('')
+                            return
+                        }
+                        const shifted = rightShift(trimmed, token?.decimals)
+                        handleChange(
+                            shifted.isFinite() && !shifted.isNegative() ? shifted.toFixed(0, BigNumber.ROUND_DOWN) : '',
+                        )
                     }}
                     slotProps={{
                         input: {

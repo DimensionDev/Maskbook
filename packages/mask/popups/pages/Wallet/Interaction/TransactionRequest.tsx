@@ -122,19 +122,6 @@ export function TransactionRequest(props: InteractionItemProps) {
     }
 
     setConfirmAction(async () => {
-        if (privyWallet) {
-            const provider = await privyWallet.getEthereumProvider()
-            const result: string = await provider.request(request.request.arguments)
-            // TODO:
-            // eslint-disable-next-line react-compiler/react-compiler
-            mockingPrivyPid += 1
-            await Message?.updateMessage(request.ID, {
-                request: request.request,
-                response: createJsonRpcResponse(mockingPrivyPid, result),
-                state: MessageStateType.APPROVED,
-            })
-            return
-        }
         let params = structuredClone(request.request.arguments.params)
         if (approvedAmount) {
             if (!transaction.formattedTransaction?._tx.data) return
@@ -172,6 +159,7 @@ export function TransactionRequest(props: InteractionItemProps) {
                     return x
                 }
 
+                const gasLimit = gasConfig?.gas ?? x.gas ?? x.gasLimit
                 return {
                     ...x,
                     ...(gasConfig &&
@@ -179,18 +167,37 @@ export function TransactionRequest(props: InteractionItemProps) {
                             if (key === 'gasCurrency' || !value) return
                             return toHex(value)
                         })),
-                    gasLimit: toHex(gasConfig?.gas ?? x.gas),
-                    chainId: toHex(x.chainId),
-                    nonce: toHex(x.nonce),
+                    gasLimit: gasLimit === undefined ? undefined : toHex(gasLimit),
+                    chainId: toHex(x.chainId ?? chainId),
+                    nonce: x.nonce === undefined ? undefined : toHex(x.nonce),
                 }
             }),
         )
 
+        const updatedArguments = {
+            ...request.request.arguments,
+            params,
+        }
+
+        if (privyWallet) {
+            const provider = await privyWallet.getEthereumProvider()
+            const result: string = await provider.request(updatedArguments)
+            // TODO:
+            // eslint-disable-next-line react-compiler/react-compiler
+            mockingPrivyPid += 1
+            await Message?.updateMessage(request.ID, {
+                request: {
+                    ...request.request,
+                    arguments: updatedArguments,
+                },
+                response: createJsonRpcResponse(mockingPrivyPid, result),
+                state: MessageStateType.APPROVED,
+            })
+            return
+        }
+
         const response = await Message?.approveAndSendRequest(request.ID, {
-            arguments: {
-                ...request.request.arguments,
-                params,
-            },
+            arguments: updatedArguments,
             options: {
                 ...request.request.options,
             },
@@ -270,8 +277,13 @@ export function TransactionRequest(props: InteractionItemProps) {
                 :   null}
             </Box>
         :   null
+    const hasTransactionDetails = Boolean(
+        (transaction.formattedTransaction?.popup?.spender && approvedAmount) ||
+            transaction.formattedTransaction?.popup?.method ||
+            transaction.formattedTransaction?._tx.data,
+    )
     const ViewFullTransactionDetailsButton =
-        FullTransactionDetails ?
+        hasTransactionDetails ?
             <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
                 <Button variant="text" onClick={() => setExpand(!expand)}>
                     <Typography className={classes.text}>

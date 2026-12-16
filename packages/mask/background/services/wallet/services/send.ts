@@ -44,6 +44,14 @@ export async function send(payload: JsonRpcRequest, options?: TransactionOptions
     const identifier = ECKeyIdentifier.from(options?.identifier).unwrapOr(undefined)
     const address = owner || from!
 
+    const withRequestChainId = (params: object | unknown[] | undefined) => {
+        if (!Array.isArray(params) || params.length === 0) return params
+        const [first, ...rest] = params
+        if (!first || typeof first !== 'object' || Array.isArray(first)) return params
+        const tx = first as { [property: string]: unknown }
+        return tx.chainId !== undefined && tx.chainId !== null ? params : [{ ...tx, chainId: requestChainId }, ...rest]
+    }
+
     const requestFirefly = async (method: string, params: object | unknown[] | undefined) => {
         const provider = await createFireflyEmbeddedWallet(address).getEthereumProvider()
         return provider.request({ method, params })
@@ -54,7 +62,7 @@ export async function send(payload: JsonRpcRequest, options?: TransactionOptions
             const message = { type: SignType.Transaction as const, data: transaction }
             return signWithPersona(message, identifier, undefined, false, providerChainId)
         }
-        return requestFirefly(EthereumMethodType.eth_signTransaction, payload.params)
+        return requestFirefly(EthereumMethodType.eth_signTransaction, withRequestChainId(payload.params))
     }
     const signMessageOrTypedData = async (type: SignType.Message | SignType.TypedData, message: string) => {
         if (identifier) {
@@ -89,7 +97,10 @@ export async function send(payload: JsonRpcRequest, options?: TransactionOptions
                     )
                 }
                 // Firefly's backend signs and broadcasts in a single call.
-                const hash = await requestFirefly(EthereumMethodType.eth_sendTransaction, payload.params)
+                const hash = await requestFirefly(
+                    EthereumMethodType.eth_sendTransaction,
+                    withRequestChainId(payload.params),
+                )
                 return createJsonRpcResponse(pid, hash)
             } catch (error) {
                 throw ErrorEditor.from(error, null, 'Failed to send transaction.').error

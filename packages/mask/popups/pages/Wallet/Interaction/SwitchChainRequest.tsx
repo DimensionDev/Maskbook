@@ -55,9 +55,7 @@ export function SwitchChainRequest(props: InteractionItemProps) {
     setConfirmAction(async () => {
         if (!nextNetwork) return
         if (privyWallet) {
-            await Network!.switchNetwork(nextNetwork.ID)
             await privyWallet.switchChain(nextNetwork.chainId)
-            return
         }
         await Network!.switchNetwork(nextNetwork.ID)
         await EVMWeb3.switchChain(nextNetwork.chainId, {
