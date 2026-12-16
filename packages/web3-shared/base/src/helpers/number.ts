@@ -105,6 +105,12 @@ export function toFixed(value: BigNumber.Value = 0, decimalPlaces?: number) {
     return isUndefined(decimalPlaces) ? n.toFixed() : n.toFixed(decimalPlaces)
 }
 
+/** Shift a decimal token amount by `decimals` and truncate toward zero to a non-negative integer string. */
+export function toBaseUnit(value: BigNumber.Value, decimals?: number | null) {
+    const shifted = new BigNumber(value).shiftedBy(+(decimals ?? 0))
+    return shifted.isFinite() && !shifted.isNegative() ? shifted.toFixed(0, BigNumber.ROUND_DOWN) : '0'
+}
+
 /** Trim ending zeros of decimals */
 export function trimZero(digit: string) {
     const result = digit.replaceAll(/\.([1-9]*)?0+$/gu, (_, p1) => {

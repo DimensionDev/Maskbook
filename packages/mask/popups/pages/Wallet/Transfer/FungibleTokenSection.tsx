@@ -11,7 +11,7 @@ import {
     useWeb3Connection,
 } from '@masknet/web3-hooks-base'
 import { useGasLimit } from '@masknet/web3-hooks-evm'
-import { isLessThan, isLte, isZero, leftShift, minus, rightShift } from '@masknet/web3-shared-base'
+import { isLessThan, isLte, isZero, leftShift, minus, toBaseUnit } from '@masknet/web3-shared-base'
 import { SchemaType, isNativeTokenAddress, type GasConfig } from '@masknet/web3-shared-evm'
 import { Box, Input, Typography } from '@mui/material'
 import { BigNumber } from 'bignumber.js'
@@ -86,6 +86,7 @@ export const FungibleTokenSection = memo(function FungibleTokenSection() {
     const handleSelectAsset = useCallback(
         (asset: Web3Helper.FungibleAssetAll): void => {
             setSelectedAsset(asset)
+            setAmount('')
             setParams(
                 (p) => {
                     p.set('chainId', asset.chainId.toString())
@@ -120,7 +121,7 @@ export const FungibleTokenSection = memo(function FungibleTokenSection() {
 
     const [amount, setAmount] = useState('')
     const totalAmount = useMemo(
-        () => (amount && token?.decimals ? rightShift(amount, token.decimals).toFixed() : '0'),
+        () => (amount && token?.decimals !== undefined ? toBaseUnit(amount, token.decimals) : '0'),
         [amount, token?.decimals],
     )
     const isNativeToken = isNativeTokenAddress(address)
@@ -192,8 +193,8 @@ export const FungibleTokenSection = memo(function FungibleTokenSection() {
     // Available token balance
     const tokenBalance = (isLoadingAvailableBalance || isPending) && isZero(balance) ? optimisticBalance : balance
 
-    const decimals = token?.decimals || selectedAsset?.decimals
-    const uiTokenBalance = tokenBalance && decimals ? leftShift(tokenBalance, decimals).toString() : '0'
+    const decimals = token?.decimals ?? selectedAsset?.decimals
+    const uiTokenBalance = tokenBalance && decimals !== undefined ? leftShift(tokenBalance, decimals).toFixed() : '0'
 
     const inputNotReady = !recipient || !amount || isLessThan(tokenBalance, totalAmount) || isLte(totalAmount, 0)
     const tokenNotReady = !token?.decimals || isLessThan(tokenBalance, totalAmount) || !isGasSufficient
@@ -228,12 +229,13 @@ export const FungibleTokenSection = memo(function FungibleTokenSection() {
                 <Input
                     fullWidth
                     disableUnderline
+                    inputMode="decimal"
                     placeholder={t`Amount`}
                     endAdornment={
                         <Typography
                             className={classes.maxButton}
                             onClick={() => {
-                                if (!balance || !token?.decimals) return
+                                if (!balance || token?.decimals === undefined) return
                                 setAmount(uiTokenBalance)
                             }}>
                             <Trans>Max</Trans>
@@ -241,13 +243,26 @@ export const FungibleTokenSection = memo(function FungibleTokenSection() {
                     }
                     value={amount}
                     onChange={(e) => {
-                        let value = e.target.value
-                        if (!balance || !token?.decimals || !value) {
+                        let value = e.target.value.replaceAll(',', '.')
+                        if (!value) {
+                            setAmount('')
+                            return
+                        }
+                        if (decimals === 0) {
+                            if (!/^\d+$/u.test(value)) return
+                        } else if (decimals === undefined) {
+                            if (!/^\d*\.?\d*$/u.test(value)) return
+                        } else {
+                            const fractionRe = new RegExp(String.raw`^\d*\.?\d{0,${decimals}}$`, 'u')
+                            if (!fractionRe.test(value)) return
+                        }
+                        if (value.startsWith('.')) value = `0${value}`
+                        if (!balance || token?.decimals === undefined) {
                             setAmount(value)
                             return
                         }
                         value = isLessThan(value, uiTokenBalance) ? value : uiTokenBalance
-                        return setAmount(value)
+                        setAmount(value)
                     }}
                 />
             </Box>

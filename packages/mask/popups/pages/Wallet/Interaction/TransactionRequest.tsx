@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/react/macro'
 import { Icons } from '@masknet/icons'
-import { NetworkPluginID, toHex } from '@masknet/shared-base'
+import { NetworkPluginID, quantityToHex } from '@masknet/shared-base'
 import { makeStyles } from '@masknet/theme'
 import { useAccount, useChainContext, usePrivyWallet, useWeb3State } from '@masknet/web3-hooks-base'
 import { GasOptionType, MessageStateType, TransactionDescriptorType } from '@masknet/web3-shared-base'
@@ -177,11 +177,11 @@ export function TransactionRequest(props: InteractionItemProps) {
                     ...(gasConfig &&
                         mapValues(omit(gasConfig, 'gasOptionType'), (value, key) => {
                             if (key === 'gasCurrency' || !value) return
-                            return toHex(value)
+                            return quantityToHex(value)
                         })),
-                    gasLimit: toHex(gasConfig?.gas ?? x.gas),
-                    chainId: toHex(x.chainId),
-                    nonce: toHex(x.nonce),
+                    gasLimit: quantityToHex(gasConfig?.gas ?? x.gas),
+                    chainId: quantityToHex(x.chainId),
+                    nonce: quantityToHex(x.nonce),
                 }
             }),
         )

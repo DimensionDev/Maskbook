@@ -7,7 +7,7 @@ import {
 } from '@masknet/web3-shared-evm'
 import type { ConnectionContext } from '../libs/ConnectionContext.js'
 import { EVMWeb3Readonly } from '../apis/ConnectionReadonlyAPI.js'
-import { toHex } from '@masknet/shared-base'
+import { quantityToHex } from '@masknet/shared-base'
 
 class NonceAPI implements Middleware<ConnectionContext> {
     static INITIAL_NONCE = -1
@@ -48,7 +48,9 @@ class NonceAPI implements Middleware<ConnectionContext> {
                 params: [
                     {
                         ...context.config,
-                        nonce: toHex(await this.syncRemoteNonce(context.chainId, context.account, context.providerURL)),
+                        nonce: quantityToHex(
+                            await this.syncRemoteNonce(context.chainId, context.account, context.providerURL),
+                        ),
                     },
                 ],
             }

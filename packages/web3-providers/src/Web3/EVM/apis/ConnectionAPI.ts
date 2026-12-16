@@ -1,5 +1,5 @@
 import { delay } from '@masknet/kit'
-import { NetworkPluginID, toBigInt, toHex } from '@masknet/shared-base'
+import { NetworkPluginID, quantityToHex, toBigInt, toHex } from '@masknet/shared-base'
 import type { Account } from '@masknet/shared-base'
 import type { Address } from 'viem'
 import {
@@ -88,7 +88,7 @@ export class ConnectionAPI
             const tx: Transaction = {
                 from: options.account,
                 to: recipient,
-                value: toHex(amount),
+                value: quantityToHex(amount),
                 data: memo ? toHex(memo) : undefined,
             }
             return this.sendTransaction(
