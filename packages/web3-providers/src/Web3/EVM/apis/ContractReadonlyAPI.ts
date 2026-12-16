@@ -6,7 +6,7 @@ import {
     type ContractWriteOptions,
     type Transaction,
 } from '@masknet/web3-shared-evm'
-import { toBigInt, toHex } from '@masknet/shared-base'
+import { quantityToHex, toBigInt } from '@masknet/shared-base'
 import { encodeFunctionData } from 'viem'
 
 import { AirdropV2Abi as AirDropV2ABI } from '@masknet/web3-contracts/types/AirdropV2.js'
@@ -169,7 +169,7 @@ function normalizeTransaction(transaction: ContractWriteOptions): Transaction {
     return Object.fromEntries(
         Object.entries(transaction)
             .filter(([, value]) => value !== undefined && value !== null && value !== '')
-            .map(([key, value]) => [key, isTransactionQuantity(key) ? toHex(value as never) : value]),
+            .map(([key, value]) => [key, isTransactionQuantity(key) ? quantityToHex(value as never) : value]),
     ) as Transaction
 }
 

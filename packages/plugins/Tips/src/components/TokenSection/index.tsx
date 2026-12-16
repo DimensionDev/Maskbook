@@ -35,6 +35,9 @@ export function TokenSection(props: HTMLProps<HTMLDivElement>) {
         if (chainId !== picked.chainId) {
             setTargetChainId(picked.chainId)
         }
+        if (picked.address !== token?.address || picked.chainId !== token?.chainId) {
+            setAmount('')
+        }
         setToken(picked)
     }, [token?.address, pluginID, chainId, setTargetChainId])
 
