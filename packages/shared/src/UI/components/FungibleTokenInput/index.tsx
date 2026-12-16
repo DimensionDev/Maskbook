@@ -43,7 +43,13 @@ export const FungibleTokenInput = memo<FungibleTokenInputProps>(
 
         // #region update amount by self
         const { RE_MATCH_WHOLE_AMOUNT, RE_MATCH_FRACTION_AMOUNT } = useMemo(() => {
-            const fraction = token?.decimals || 2
+            const fraction = token?.decimals ?? 2
+            if (fraction === 0) {
+                return {
+                    RE_MATCH_FRACTION_AMOUNT: /^$/u,
+                    RE_MATCH_WHOLE_AMOUNT: /^\d*$/u,
+                }
+            }
             return {
                 RE_MATCH_FRACTION_AMOUNT: new RegExp(String.raw`^\.\d{0,${fraction}}$`, 'u'),
                 RE_MATCH_WHOLE_AMOUNT: new RegExp(String.raw`^\d*\.?\d{0,${fraction}}$`, 'u'), // d.ddd...d

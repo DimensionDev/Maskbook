@@ -9,7 +9,7 @@ import type {
     Transaction,
 } from '../types/index.js'
 import { CHAIN_DESCRIPTORS } from '../constants/descriptors.js'
-import { toHex } from '@masknet/shared-base'
+import { quantityToHex } from '@masknet/shared-base'
 
 export class GasEditor {
     constructor(
@@ -46,14 +46,14 @@ export class GasEditor {
             const config = fallback as EIP1559GasConfig | undefined
             return {
                 gasPrice: undefined,
-                maxFeePerGas: toHex(this.EIP1559GasOptionConfig.maxFeePerGas) || toHex(config?.maxFeePerGas || '0'),
-                maxPriorityFeePerGas:
-                    toHex(this.EIP1559GasOptionConfig.maxPriorityFeePerGas) ||
-                    toHex(config?.maxPriorityFeePerGas || '1'),
+                maxFeePerGas: quantityToHex(this.EIP1559GasOptionConfig.maxFeePerGas || config?.maxFeePerGas || '0'),
+                maxPriorityFeePerGas: quantityToHex(
+                    this.EIP1559GasOptionConfig.maxPriorityFeePerGas || config?.maxPriorityFeePerGas || '1',
+                ),
                 gasCurrency: this.EIP1559GasOptionConfig.gasCurrency || fallback?.gasCurrency,
                 gas:
                     this.EIP1559GasOptionConfig.gas && !isZero(this.EIP1559GasOptionConfig.gas) ?
-                        toHex(this.EIP1559GasOptionConfig.gas)
+                        quantityToHex(this.EIP1559GasOptionConfig.gas)
                     :   undefined,
                 gasOptionType: this.config.gasOptionType ?? config?.gasOptionType,
             }
@@ -62,7 +62,7 @@ export class GasEditor {
         const priorConfig = fallback as PriorEIP1559GasConfig | undefined
 
         return {
-            gasPrice: toHex(this.priorEIP1559GasOptionConfig.gasPrice) || toHex(priorConfig?.gasPrice || '0'),
+            gasPrice: quantityToHex(this.priorEIP1559GasOptionConfig.gasPrice || priorConfig?.gasPrice || '0'),
             maxFeePerGas: undefined,
             maxPriorityFeePerGas: undefined,
             gasOptionType: this.config.gasOptionType ?? priorConfig?.gasOptionType,
