@@ -1,14 +1,14 @@
 /// <reference types="@masknet/global-types/dom" />
 import { markdownTransformIpfsURL } from '@masknet/shared-base'
-import { memo } from 'react'
+import { memo, useMemo } from 'react'
 import type { Options } from 'react-markdown'
-import { resolveIPFS_URL } from '@masknet/web3-shared-base'
 
 import { makeStyles } from '@masknet/theme'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
 import external from 'rehype-external-links'
+import { createSafeUrlTransform, rehypeSanitizeMarkdown } from './sanitize.js'
 
 const useStyles = makeStyles()((theme) => ({
     markdown: {
@@ -44,17 +44,34 @@ interface MarkdownProps extends Options {
     children: string
 }
 
-export const Markdown = memo<MarkdownProps>(function Markdown({ children, className, defaultStyle = true, ...props }) {
+export const Markdown = memo<MarkdownProps>(function Markdown({
+    children,
+    className,
+    defaultStyle = true,
+    rehypePlugins,
+    urlTransform,
+    ...props
+}) {
     const { classes, cx } = useStyles()
 
     const markdown = markdownTransformIpfsURL(children)
+    const safeUrlTransform = useMemo(() => createSafeUrlTransform(urlTransform), [urlTransform])
+    const mergedRehypePlugins = useMemo(
+        () => [
+            rehypeRaw,
+            ...(rehypePlugins ?? []),
+            rehypeSanitizeMarkdown,
+            [external, { rel: ['nofollow', 'noopener', 'noreferrer'] }] as const,
+        ],
+        [rehypePlugins],
+    )
     return (
         <ReactMarkdown
             className={cx(defaultStyle ? classes.markdown : undefined, className)}
             remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
-            rehypePlugins={[rehypeRaw, external]}
-            urlTransform={(src) => resolveIPFS_URL(src)!}
-            {...props}>
+            {...props}
+            rehypePlugins={mergedRehypePlugins as Options['rehypePlugins']}
+            urlTransform={safeUrlTransform}>
             {markdown}
         </ReactMarkdown>
     )
