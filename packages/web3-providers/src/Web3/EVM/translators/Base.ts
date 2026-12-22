@@ -4,7 +4,7 @@ import { ChainId, formatWeiToGwei, PayloadEditor, type Translator } from '@maskn
 import type { ConnectionContext } from '../libs/ConnectionContext.js'
 import { EVMHub } from '../apis/HubAPI.js'
 import { EVMChainResolver } from '../apis/ResolverAPI.js'
-import { toHex } from '@masknet/shared-base'
+import { quantityToHex } from '@masknet/shared-base'
 
 export abstract class BaseTranslator implements Translator<ConnectionContext> {
     async encode(context: ConnectionContext) {
@@ -15,8 +15,11 @@ export abstract class BaseTranslator implements Translator<ConnectionContext> {
         try {
             // add gas margin
             if (config.gas) {
-                const gas = toHex(
-                    BigNumber.max(toHex(config.gas), context.chainId === ChainId.Optimism ? 25_000 : 21_000).toFixed(0),
+                const gas = quantityToHex(
+                    BigNumber.max(
+                        quantityToHex(config.gas),
+                        context.chainId === ChainId.Optimism ? 25_000 : 21_000,
+                    ).toFixed(0),
                 )
                 config.gas = gas
             }
@@ -42,15 +45,15 @@ export abstract class BaseTranslator implements Translator<ConnectionContext> {
                         slowOption.suggestedMaxPriorityFeePerGas,
                     )
                 ) {
-                    config.maxFeePerGas = toHex(toFixed(normalOption.suggestedMaxFeePerGas, 0))
-                    config.maxPriorityFeePerGas = toHex(toFixed(normalOption.suggestedMaxPriorityFeePerGas, 0))
+                    config.maxFeePerGas = quantityToHex(toFixed(normalOption.suggestedMaxFeePerGas, 0))
+                    config.maxPriorityFeePerGas = quantityToHex(toFixed(normalOption.suggestedMaxPriorityFeePerGas, 0))
                 }
             } else {
                 delete config.maxFeePerGas
                 delete config.maxPriorityFeePerGas
 
                 if (slowOption && normalOption && isLessThan(config.gasPrice ?? 0, slowOption.suggestedMaxFeePerGas)) {
-                    config.gasPrice = toHex(toFixed(normalOption.suggestedMaxFeePerGas, 0))
+                    config.gasPrice = quantityToHex(toFixed(normalOption.suggestedMaxFeePerGas, 0))
                 }
             }
         } catch (err) {
@@ -63,10 +66,12 @@ export abstract class BaseTranslator implements Translator<ConnectionContext> {
 
         context.config = {
             ...config,
-            maxFeePerGas: overrideMaxFeePerGas ? toHex(overrideMaxFeePerGas) : config.maxFeePerGas,
+            maxFeePerGas: overrideMaxFeePerGas ? quantityToHex(overrideMaxFeePerGas) : config.maxFeePerGas,
             maxPriorityFeePerGas:
-                overrideMaxPriorityFeePerGas ? toHex(overrideMaxPriorityFeePerGas) : config.maxPriorityFeePerGas,
-            gasPrice: overrideGasPrice ? toHex(overrideGasPrice) : config.gasPrice,
+                overrideMaxPriorityFeePerGas ?
+                    quantityToHex(overrideMaxPriorityFeePerGas)
+                :   config.maxPriorityFeePerGas,
+            gasPrice: overrideGasPrice ? quantityToHex(overrideGasPrice) : config.gasPrice,
         }
         // #endregion
     }

@@ -54,9 +54,7 @@ export class LidoProtocol implements SavingsProtocol {
                 {
                     chainId,
                     from: account,
-                    // it's a BigNumber so it's ok
-                    // eslint-disable-next-line @typescript-eslint/no-base-to-string
-                    value: value.toString(),
+                    value: new BigNumber(value).toFixed(0),
                 },
             )
 
@@ -76,9 +74,7 @@ export class LidoProtocol implements SavingsProtocol {
             [(getLidoConstant(chainId, 'LIDO_REFERRAL_ADDRESS') || ZERO_ADDRESS) as Address],
             {
                 from: account,
-                // it's a BigNumber so it's ok
-                // eslint-disable-next-line @typescript-eslint/no-base-to-string
-                value: value.toString(),
+                value: new BigNumber(value).toFixed(0),
                 gas: gasEstimate.toFixed(),
                 chainId,
             },
@@ -154,8 +150,7 @@ export class LidoProtocol implements SavingsProtocol {
                 message: {
                     owner: account,
                     spender: getLidoConstant(chainId, 'LIDO_WITHDRAW_ADDRESS'),
-                    // eslint-disable-next-line @typescript-eslint/no-base-to-string
-                    value: value.toString(),
+                    value: amount.toString(),
                     nonce: nonce?.toString() ?? '0',
                     deadline: MAX_DEADLINE.toString(),
                 },

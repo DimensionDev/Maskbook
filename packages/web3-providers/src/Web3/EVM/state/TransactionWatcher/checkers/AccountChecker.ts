@@ -2,7 +2,7 @@ import { type TransactionChecker, TransactionStatusType } from '@masknet/web3-sh
 import type { ChainId, Transaction } from '@masknet/web3-shared-evm'
 import { EtherscanExplorer } from '../../../../../Etherscan/index.js'
 import type { ExplorerAPI } from '../../../../../entry-types.js'
-import { toHex } from '@masknet/shared-base'
+import { quantityToHex } from '@masknet/shared-base'
 
 class TTL<T> {
     private cache: { [cacheKey: string]: { value: T; ttl: number; at: number } } = {}
@@ -37,7 +37,7 @@ class AccountCheckerAPI implements TransactionChecker<ChainId, Transaction> {
             from,
             to,
             'input' in transaction ? transaction.input : transaction.data || '0x0',
-            toHex(value || '0'),
+            quantityToHex(value || '0'),
         ])
     }
 

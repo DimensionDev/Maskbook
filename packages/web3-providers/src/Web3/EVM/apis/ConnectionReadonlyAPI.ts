@@ -1,4 +1,4 @@
-import { toHex, type Account } from '@masknet/shared-base'
+import { quantityToHex, toHex, type Account } from '@masknet/shared-base'
 import { queryClient } from '@masknet/shared-base-ui'
 import { ERC20Abi } from '@masknet/web3-contracts/types/ERC20.js'
 import {
@@ -509,7 +509,7 @@ export class EVMConnectionReadonlyAPI
                 options,
             )
         } catch {
-            return toHex(fallback)
+            return quantityToHex(fallback)
         }
     }
 
