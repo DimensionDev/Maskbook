@@ -8,9 +8,6 @@ export function applyDotEnv(flags: BuildFlags) {
     if (error && !error.message.includes('no such file or directory')) {
         console.error(new TypeError('Failed to parse env file', { cause: error }))
     }
-    flags.FIREFLY_X_CLIENT_ID ??= process.env.FIREFLY_X_CLIENT_ID
-    flags.FIREFLY_X_CLIENT_SECRET ??= process.env.FIREFLY_X_CLIENT_SECRET
-
     if (!parsed || flags.mode === 'production') return
 
     flags.sourceMapPreference ??= parseBooleanOrString(parsed.sourceMap)

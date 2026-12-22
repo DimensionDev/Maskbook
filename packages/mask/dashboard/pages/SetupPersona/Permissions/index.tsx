@@ -14,7 +14,6 @@ import { definedSiteAdaptors } from '../../../../shared/site-adaptors/definition
 import { PrimaryButton } from '../../../components/PrimaryButton/index.js'
 import { SecondaryButton } from '../../../components/SecondaryButton/index.js'
 import { SetupFrameController } from '../../../components/SetupFrame/index.js'
-import { XOAuthRequestOrigins } from '../../../../shared/definitions/extension.js'
 
 const useStyles = makeStyles()((theme) => ({
     title: {
@@ -87,7 +86,7 @@ export const Component = memo(function Permission() {
 
     const handleAgree = useCallback(async () => {
         const siteOrigins = definedSiteAdaptors.values().flatMap((x) => x.declarativePermissions.origins)
-        const granted = await requestPermissionFromExtensionPage([...siteOrigins, ...XOAuthRequestOrigins])
+        const granted = await requestPermissionFromExtensionPage([...siteOrigins])
         if (!granted) return
         navigate(DashboardRoutes.PermissionsOnboarding, { replace: true })
     }, [])

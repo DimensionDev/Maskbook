@@ -1,6 +1,11 @@
-import { PersistentStorages, NetworkPluginID, EMPTY_LIST, InMemoryStorages, getSiteType } from '@masknet/shared-base'
+import {
+    PersistentStorages,
+    EMPTY_LIST,
+    InMemoryStorages,
+    getSiteType,
+    type NetworkPluginID,
+} from '@masknet/shared-base'
 import { CurrencyType, GasOptionType, SourceType, type Contact } from '@masknet/web3-shared-base'
-import { ProviderType, getDefaultChainId } from '@masknet/web3-shared-evm'
 
 export function addressStorage(plugin: NetworkPluginID) {
     const { value: address } = PersistentStorages.Web3.createSubScope(`${plugin}_AddressBookV2`, {
@@ -73,21 +78,4 @@ export function providerStorage<ChainId extends number, ProviderType extends str
     return Promise.all([storage.account.initializedPromise, storage.providerType.initializedPromise]).then(
         () => storage,
     )
-}
-export async function FireflyWalletStorage() {
-    const baseHostedStorage = PersistentStorages.Web3.createSubScope(
-        `${NetworkPluginID.PLUGIN_EVM}_${ProviderType.Firefly}_hosted`,
-        {
-            account: '',
-            chainId: getDefaultChainId(),
-            wallets: [],
-        },
-    ).storage
-
-    await Promise.all([
-        baseHostedStorage.account.initializedPromise,
-        baseHostedStorage.chainId.initializedPromise,
-        baseHostedStorage.wallets.initializedPromise,
-    ])
-    return { baseHostedStorage }
 }

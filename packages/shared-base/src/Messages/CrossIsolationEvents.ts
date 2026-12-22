@@ -48,7 +48,6 @@ export interface CrossIsolationEvents {
     redpacketDialogEvent: redpacketDialogEvent
     followLensDialogEvent: FollowLensDialogEvent
     popupWalletConnectEvent: PopupWalletConnectEvent
-    walletsUpdated: void
     switchLogoDialogUpdated: SwitchLogoDialogEvent
 }
 

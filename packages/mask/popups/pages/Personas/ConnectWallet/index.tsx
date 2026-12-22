@@ -97,7 +97,7 @@ export const Component = memo(function ConnectWalletPage() {
         <Box sx={{ p: 2 }}>
             <Box className={classes.provider}>
                 <Box className={classes.accountInfo}>
-                    <WalletAvatar address={account} size={30} />
+                    <WalletAvatar size={30} />
                     <Box>
                         <Typography sx={{ fontSize: 14, fontWeight: 700, lineHeight: '18px' }}>
                             {walletAlias}

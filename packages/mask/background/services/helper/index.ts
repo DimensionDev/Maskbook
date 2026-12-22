@@ -14,6 +14,3 @@ export {
 } from './request-permission.js'
 export { getTelemetryID, setTelemetryID } from './telemetry-id.js'
 export { getActiveTab } from './tabs.js'
-export { requestXOAuthToken, resolveXOAuth, resetXOAuth } from './oauth-x.js'
-export { loginFireflyViaTwitter } from './firefly.js'
-export { getXOAuthToken } from './oauth-x.js'

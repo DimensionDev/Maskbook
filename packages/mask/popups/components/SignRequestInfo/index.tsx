@@ -2,7 +2,6 @@ import { makeStyles } from '@masknet/theme'
 import { Fragment, memo } from 'react'
 import { Box, Link, Typography } from '@mui/material'
 import type { EIP4361Message, ParsedEIP4361Message } from '@masknet/web3-shared-base'
-import { useInteractionWalletContext } from '../../pages/Wallet/Interaction/InteractionContext.js'
 import { TypedMessageTextRender } from '../../../../typed-message/react/src/Renderer/Core/Text.js'
 import { Alert } from '@masknet/shared'
 import { RenderFragmentsContext, type RenderFragmentsContextType } from '@masknet/typed-message-react'
@@ -161,7 +160,6 @@ const TextFragmentRender: RenderFragmentsContextType = {
 
 function EIP4361Render({ message, messageOrigin, invalidFields }: EIP4361RenderProps) {
     const {
-        address,
         chainId,
         domain,
         expiration_time,
@@ -175,10 +173,6 @@ function EIP4361Render({ message, messageOrigin, invalidFields }: EIP4361RenderP
         version,
     } = message
     const { classes, cx } = useStyles()
-
-    const { useInteractionWallet } = useInteractionWalletContext()
-    // eslint-disable-next-line react-compiler/react-compiler
-    useInteractionWallet(address)
 
     // TODO: show warning for non https request
     const invalidDomain = invalidFields.includes('domain')
