@@ -50,3 +50,15 @@ export function RainbowBridgeIcon({ size = 36 }) {
         />
     )
 }
+
+export function BitpontIcon({ size = 36 }) {
+    return (
+        <img
+            style={{ alignSelf: 'center' }}
+            alt=""
+            width={size}
+            height={size}
+            src={new URL('./assets/bitpont.png', import.meta.url).href}
+        />
+    )
+}
