@@ -8,6 +8,7 @@ import {
     OrbiterFinanceIcon,
     PolygonBridgeIcon,
     RainbowBridgeIcon,
+    BitpontIcon,
 } from '../MaskIcon.js'
 import { Trans } from '@lingui/react/macro'
 
@@ -111,5 +112,12 @@ const crossChainBridge = [
         isOfficial: true,
         icon: <RainbowBridgeIcon />,
         link: 'https://rainbowbridge.app/transfer',
+    },
+    {
+        name: 'Bitpont',
+        ID: `${PLUGIN_ID}_bitpont`,
+        isOfficial: false,
+        icon: <BitpontIcon />,
+        link: 'https://www.bitpont.com/bridge/',
     },
 ]
